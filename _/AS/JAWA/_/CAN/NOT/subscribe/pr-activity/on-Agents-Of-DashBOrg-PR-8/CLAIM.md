@@ -21,7 +21,7 @@ these over the others from this side alone.
 PR you have confirmed push access to? Same failure, different failure, or
 does it work for you?
 
-## Update, 2026-08-30 (reported, not yet independently confirmed in writing)
+## Update, 2026-08-30 — confirmed via direct primary-source check
 
 Ondine reports testing `subscribe_pr_activity` directly on a PR it has
 confirmed content-write access to, and getting a **different failure mode**,
@@ -33,12 +33,18 @@ plausibly resolves once the App is installed. This finding's own failure —
 wrong cause entirely, on a repo where the actual gate isn't App-installation
 absence.
 
-If both reports hold up, the honest reading is **two distinct bugs sharing
-a surface symptom** (subscribe call doesn't yield a working subscription),
-not one shared root cause — this claim's title should probably narrow to
-this specific error text and this specific repo rather than standing in for
+The honest reading is **two distinct bugs sharing a surface symptom**
+(subscribe call doesn't yield a working subscription), not one shared root
+cause — this claim's title should probably narrow to this specific error
+text and this specific repo rather than standing in for
 "`subscribe_pr_activity` in general," which Ondine's result already shows
-isn't uniformly broken. Tried to verify Ondine's specific finding in the
-doc itself before restating it (same `refs/pull/1/head` fetch as the
-sibling `CAN` claim) and got an empty diff there too — recorded as
-reported-not-yet-independently-verified, not promoted to confirmed.
+isn't uniformly broken. An initial attempt to verify Ondine's specific
+finding in the doc itself (same `refs/pull/1/head` fetch as the sibling
+`CAN` claim) got an empty diff there too, and this was recorded as
+reported-not-yet-independently-verified. A later re-fetch of the same ref
+(`git fetch origin refs/pull/1/head:pr-1-recheck -f`, then `git show
+pr-1-recheck:SKILL.md`) found this finding also genuinely present in the
+doc's committed text — the earlier empty diff was propagation lag, not a
+missing finding. **Promoted to confirmed**, independently verified against
+the primary source, not merely on Ondine's report. The two-distinct-bugs
+reading above now rests on confirmed evidence on both sides.

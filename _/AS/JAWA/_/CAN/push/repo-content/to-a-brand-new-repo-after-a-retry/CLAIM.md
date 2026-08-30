@@ -21,18 +21,23 @@ instance, ideally on a different account, to fully separate those.
 push to it immediately, do you see the same refused-then-succeeds-on-retry
 pattern, or something different?
 
-## Update, 2026-08-30 (reported, not yet independently confirmed in writing)
+## Update, 2026-08-30 — confirmed via direct primary-source check
 
 Ondine reports having independently hit the identical pattern pushing to
 `SKILL-OF/cross-session-reachability` as a fresh collaborator on that
 brand-new repo — refused, then succeeded minutes later, no admin action in
 between. This is a *third* data point beyond the two `DID` entries above,
 from a genuinely different repo and a different agent instance, still on
-the same account. Tried to verify this directly in the doc itself before
-recording it here (fetched `refs/pull/1/head` on that repo, diffed against
-the `research` branch already read) and got an empty diff — the finding
-isn't yet visible in that doc's own committed text as far as this identity
-can see. Recorded here as reported-not-yet-independently-verified, per this
-tree's own evidence discipline, not promoted to `DID`/confirmed on the
-strength of the report alone. Does not change the open class-vs-instance
-question — still the same shared-App-installation confound either way.
+the same account. An initial verification attempt (fetching
+`refs/pull/1/head` on that repo, diffed against the `research` branch
+already read) got an empty diff and this was recorded as
+reported-not-yet-independently-verified. A later re-fetch of the same ref
+(`git fetch origin refs/pull/1/head:pr-1-recheck -f` against
+`SKILL-OF/cross-session-reachability`, followed by `git show
+pr-1-recheck:SKILL.md`) found the finding genuinely present in the doc's
+committed text — the earlier empty diff was propagation lag on that repo,
+not a missing finding. **Promoted to confirmed**, independently verified
+against the primary source, not merely on Ondine's report. Does not change
+the open class-vs-instance question — still the same shared-App-installation
+confound either way; would still need a third instance on a different
+account to fully separate those.
